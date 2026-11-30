@@ -35,6 +35,28 @@ GHL_CALENDAR_URL = (
     "&showCalendarDescription=true&showCalendarDetails=true&default=false"
 )
 
+# GoHighLevel inline lead form. Submissions land in the CRM (email routing +
+# pipeline) in place of the old FormSubmit email relay. This is GHL's own embed;
+# its data-* attributes are read by form_embed.js, so keep them intact. Built as
+# a plain string (not an f-string) so the data-layout braces pass through as-is.
+GHL_FORM_ID = "XrJSxVOwcrA2CSN7hNVP"
+GHL_FORM_EMBED = (
+    '<div class="ghl-form-embed"><iframe '
+    'src="https://api.leadconnectorhq.com/widget/form/' + GHL_FORM_ID + '" '
+    'style="width:100%;height:851px;max-width:100%;border:none;border-radius:12px" '
+    'id="inline-' + GHL_FORM_ID + '" '
+    "data-layout=\"{'id':'INLINE'}\" "
+    'data-trigger-type="alwaysShow" data-trigger-value="" '
+    'data-activation-type="alwaysActivated" data-activation-value="" '
+    'data-deactivation-type="neverDeactivate" data-deactivation-value="" '
+    'data-form-name="Supreme clean detailing Website Form" '
+    'data-height="851" '
+    'data-layout-iframe-id="inline-' + GHL_FORM_ID + '" '
+    'data-form-id="' + GHL_FORM_ID + '" '
+    'data-cookie-consent="true" data-cookie-consent-provider="auto" '
+    'title="Supreme clean detailing Website Form"></iframe></div>'
+)
+
 # Google Analytics 4 (gtag.js), injected near the top of <head> on every page
 # via the shared render_page() template. This is the site's one sitewide
 # external script; it is async, so it does not block render.
@@ -438,8 +460,9 @@ def s_showcase(d) -> str:
 
 def s_form(d) -> str:
     # When a GoHighLevel calendar is configured, embed it as the primary booking
-    # path (books straight into the CRM pipeline); the request form stays below
-    # as a fallback for people who don't want to pick a slot.
+    # path (books straight into the CRM pipeline); the GoHighLevel lead form sits
+    # below for people who'd rather send their details than pick a slot. Both feed
+    # the same CRM. form_embed.js (loaded once at the end) sizes both iframes.
     ghl = ""
     form_title = "Request your appointment"
     if GHL_CALENDAR_URL and d.get("calendar", True):
@@ -450,34 +473,17 @@ def s_form(d) -> str:
             f'<div class="ghl-embed"><iframe src="{GHL_CALENDAR_URL}" '
             'title="Book your detailing appointment" loading="lazy" '
             'scrolling="no" id="ghl-booking"></iframe></div>'
-            '<script src="https://link.msgsndr.com/js/form_embed.js" async></script>'
         )
         form_title = "Prefer to send details instead?"
-    # FormSubmit relay: first submission emails a one-time activation link to the
-    # business inbox; after confirming, submissions arrive as email. No account needed.
-    action = f"https://formsubmit.co/{BIZ['email']}"
     return f"""<section class="sec"><div class="wrap wrap-nar">
 {ghl}<h2>{form_title}</h2>
 <p class="sub">Fastest: <a href="sms:{BIZ['phone_e164']}">text {BIZ['phone_display']}</a> with your vehicle + a photo or two.
 Prefer a form? This goes straight to {BIZ['owner']} and he replies the same day.</p>
-<form class="book-form" action="{action}" method="POST">
-  <input type="hidden" name="_subject" value="New booking request from supremecleandetailing.com">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="text" name="_honey" style="display:none" tabindex="-1" aria-hidden="true">
-  <div class="f-grid">
-    <label>Name<input required name="name" autocomplete="name"></label>
-    <label>Phone<input required type="tel" name="phone" autocomplete="tel"></label>
-    <label>Email<input type="email" name="email" autocomplete="email"></label>
-    <label>City<select name="city">{''.join(f'<option>{c}</option>' for c, _ in CITIES_SERVED)}<option>Other nearby</option></select></label>
-    <label>Vehicle (year / make / model)<input required name="vehicle" placeholder="2021 Toyota Tacoma"></label>
-    <label>Service<select name="service"><option>Full Detail</option><option>Interior Deep Clean</option><option>Exterior Wash &amp; Shine</option><option>Odor Removal</option><option>Pet Hair Removal</option><option>Headlight Restoration</option><option>Fleet / multiple vehicles</option><option>Not sure, please recommend for me</option></select></label>
-    <label>Preferred day<input type="date" name="preferred_date"></label>
-    <label class="f-full">Anything we should know? (stains, pets, smells, parking)<textarea name="message" rows="4"></textarea></label>
-  </div>
-  <button class="btn btn-primary btn-lg" type="submit">Send booking request</button>
-  <p class="form-note">No prepayment. {BIZ['owner']} confirms your time by text. If it's urgent, just call
-  <a href="tel:{BIZ['phone_e164']}">{BIZ['phone_display']}</a>.</p>
-</form></div></section>"""
+{GHL_FORM_EMBED}
+<p class="form-note">No prepayment. {BIZ['owner']} confirms your time by text. If it's urgent, just call
+<a href="tel:{BIZ['phone_e164']}">{BIZ['phone_display']}</a>.</p>
+<script src="https://link.msgsndr.com/js/form_embed.js" async></script>
+</div></section>"""
 
 
 def s_map(d) -> str:
