@@ -74,7 +74,7 @@ the number you pay. (Full package details are on the <a href="/pricing/">pricing
 consideration for Pinal County addresses. Tucson shops are an hour the other way. Casa Grande sits in
 the gap between both metros, which historically meant paying city prices <em>plus</em> the “we had to
 drive out there” premium.</p>
-<p>Being based in Casa Grande is our structural advantage, with no commute cost to pass on and no shop
+<p>Being based in Casa Grande is our structural advantage, with lower base prices and no shop
 overhead, and it shows up in reviews: <em>“Pricing was half of the quotes I received from several
 others.”</em></p>
 <h3>What actually changes the price of a detail</h3>
@@ -85,6 +85,7 @@ every price is listed by size class.</li>
 spilled milk in July, or years of skipped cleanings add labor hours, all quoted upfront from your photos,
 never sprung on you afterward.</li>
 <li><strong>Extras.</strong> Odor treatment, pet hair removal, headlight restoration and engine bay are each quoted upfront with your detail. Add what you need, skip what you don't.</li>
+<li><strong>Travel.</strong> Because we come to you, a travel fee based on distance is added and quoted upfront with your price, so a farther address costs a little more.</li>
 </ul>
 <h3>How to keep the cost down (honestly)</h3>
 <ol>
@@ -110,7 +111,7 @@ and you approve the work before paying.</p>
                     "title": "Cost questions, quick-fire",
                     "items": [
                         ("Is mobile detailing more expensive than a shop?", "<p>Not here. You skip the shop's rent in the price and the two drop-off trips. Same professional result, at your driveway, quoted upfront.</p>"),
-                        ("Do you charge more for Maricopa / Eloy / Coolidge?", "<p>No. Everything inside the <a href='/service-areas/'>service area</a> is standard rate, with no travel fees.</p>"),
+                        ("Do you charge more for Maricopa / Eloy / Coolidge?", "<p>The detail itself is priced the same by vehicle size wherever you are. A travel fee based on distance is added for the drive to you, so a farther town may be slightly more, and it is always quoted upfront before you book.</p>"),
                         ("Deposits?", "<p>Never. You pay after the walk-around, when you're happy.</p>"),
                     ],
                 },

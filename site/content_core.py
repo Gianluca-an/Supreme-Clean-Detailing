@@ -121,7 +121,7 @@ PRICING_TIERS = {
     "title": "Packages, priced by vehicle size",
     "sub": "These are real prices, with no “call for a quote” games. Text a photo of your vehicle to lock in your exact number by size and condition. Never a deposit, never prepayment.",
     "tiers": [TIER_EXTERIOR, TIER_INTERIOR, TIER_BASIC, TIER_SUPREME],
-    "note": "Prices are set by vehicle size and honest condition. Heavy pet hair, sand, spills or long-neglected interiors take extra time, and that time is quoted upfront from your photos, never sprung on you. Ask about the maintenance rotation, because monthly or every-other-month regulars save on every visit.",
+    "note": "Prices are set by vehicle size and honest condition. Heavy pet hair, sand, spills or long-neglected interiors take extra time, and that time is quoted upfront from your photos, never sprung on you. Ask about the maintenance rotation, because monthly or every-other-month regulars save on every visit. A travel fee based on distance is added for the drive to you and quoted upfront with your price.",
 }
 
 ADDONS = (
@@ -466,7 +466,7 @@ seats, and smells other shops couldn't fix.</p>
                         ),
                         (
                             "Do you charge extra to drive to me?",
-                            "<p>There are no travel fees anywhere in our listed service areas, which include Casa Grande, Maricopa, Eloy, Coolidge, Florence, Arizona City, San Tan Valley and Queen Creek.</p>",
+                            "<p>Yes. Because we come to you, a travel fee based on distance applies, and it is quoted upfront as part of your price before you book. You always know the full number first, with no surprises on the day.</p>",
                         ),
                         (
                             "How do I pay?",
@@ -677,7 +677,7 @@ That work ethic is the business plan. No upsell games, no prepayment, and a simp
                     "items": [
                         ("How much will my vehicle cost?", '<p>Start from the <a href="/pricing/">pricing page</a>, then text photos for your exact number, confirmed before booking and honored on the day.</p>'),
                         ("Do you require a deposit?", "<p>No. You pay after the walk-around, when you're happy. Cash, card or app.</p>"),
-                        ("Why are you cheaper than the big Phoenix companies?", "<p>Owner-operated and local: no office, no crew overhead, no franchise fees, no travel surcharges from the city. Same professional products and process. Just see the reviews.</p>"),
+                        ("Why are you cheaper than the big Phoenix companies?", "<p>Owner-operated and local: no office, no crew overhead, no franchise fees, and lower base prices than the big-city shops. A travel fee based on distance is quoted upfront, and the work uses the same professional products and process. Just see the reviews.</p>"),
                     ],
                 },
             ),
@@ -738,7 +738,7 @@ That work ethic is the business plan. No upsell games, no prepayment, and a simp
         "title": "Service Areas for Mobile Detailing from Casa Grande to Queen Creek | Supreme Clean Detailing",
         "desc": "Mobile car detailing across Pinal County: Casa Grande, Maricopa, Eloy, Coolidge, Florence, Arizona City, San Tan Valley & Queen Creek AZ. We come to you. ☎ (520) 840-2452",
         "h1": "We cover the corridor between Phoenix and Tucson",
-        "hero_sub": "Based in Casa Grande, which means the towns the big-city detailers charge extra to reach, or won't drive to at all, are our home turf.",
+        "hero_sub": "Based right in Casa Grande, so the towns the big-city detailers won't drive to are our home turf. A travel fee based on distance is quoted upfront, with no surprises.",
         "crumbs": [("Service areas", None)],
         "sections": [
             TRUSTBAR,
@@ -748,10 +748,9 @@ That work ethic is the business plan. No upsell games, no prepayment, and a simp
                 {
                     "title": "The local advantage",
                     "html": """
-<p>Phoenix mobile detailers quote Pinal County jobs with travel fees, when they take them at all. Tucson
+<p>Phoenix mobile detailers quote Pinal County jobs at full metro prices, when they take them at all. Tucson
 shops are an hour the other way. Supreme Clean Detailing is based <em>here</em>, in Casa Grande, so
-Maricopa, Eloy, Coolidge, Florence, Arizona City, San Tan Valley and Queen Creek are all standard-rate
-service, with no surcharges, no “minimum job size,” and no waiting a week for a route day.</p>
+Maricopa, Eloy, Coolidge, Florence, Arizona City, San Tan Valley and Queen Creek are all on our regular route, with lower base prices than the metros and a travel fee based on distance quoted upfront, no “minimum job size,” and no waiting a week for a route day.</p>
 <p>Every city page below covers local pricing, what's included, and answers for that area. If you're just
 outside the map, like Stanfield, Toltec, Picacho or Sacaton, text us anyway. If it's close, we'll make it work.</p>
 """,

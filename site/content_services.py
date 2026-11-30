@@ -201,7 +201,7 @@ plan is for (regulars save on every visit; ask when you book).</p>
             ),
             price_block(
                 "Exterior pricing",
-                "Flat by size, at your location, with no travel fees in our service area.",
+                "Flat by size, at your location. A travel fee based on distance may apply, quoted upfront.",
                 [TIER_EXTERIOR],
                 note="Add the wax/sealant upgrade (+$20) for months of extra protection, clay bar &amp; seal ($65) for a glass-smooth finish, or headlight restoration ($55/headlight) while we're there.",
             ),
