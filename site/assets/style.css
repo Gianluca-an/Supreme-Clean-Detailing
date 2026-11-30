@@ -435,6 +435,7 @@ details[open]{border-color:rgba(159,224,232,.45)}
   border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(159,224,232,.15)}
 .form-note{color:var(--mist-55);font-size:13.5px;margin-top:var(--s4);line-height:1.7}
 .form-note a{color:var(--accent)}
+#book{scroll-margin-top:92px}
 
 /* ---------------- GHL calendar embed ---------------- */
 .ghl-embed{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;

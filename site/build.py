@@ -475,7 +475,7 @@ def s_form(d) -> str:
             'scrolling="no" id="ghl-booking"></iframe></div>'
         )
         form_title = "Prefer to send details instead?"
-    return f"""<section class="sec"><div class="wrap wrap-nar">
+    return f"""<section class="sec" id="book"><div class="wrap wrap-nar">
 {ghl}<h2>{form_title}</h2>
 <p class="sub">Fastest: <a href="sms:{BIZ['phone_e164']}">text {BIZ['phone_display']}</a> with your vehicle + a photo or two.
 Prefer a form? This goes straight to {BIZ['owner']} and he replies the same day.</p>
@@ -667,7 +667,7 @@ def hero(p) -> str:
   <h1 class="rv">{p['h1']}</h1>
   {sub}
   <div class="hero-ctas rv rv-2">
-    <a class="btn btn-primary btn-lg" href="/book/">Reserve a detail</a>
+    <a class="btn btn-primary btn-lg" href="/book/#book">Reserve a detail</a>
     <a class="btn btn-outline btn-lg" href="sms:{BIZ['phone_e164']}">{icon('chat')} Text {BIZ['phone_display']}</a>
   </div>
   {badges_html}{stats}"""
