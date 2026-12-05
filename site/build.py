@@ -549,10 +549,27 @@ def nav_html(active: str) -> str:
     return "".join(parts)
 
 
+# Seasonal promo bar, shown at the very top of every page above the sticky
+# header. To END the promotion: set PROMO_ENABLED = False (or remove this block
+# and the promo_bar() call in header()). Offer copy/price is plain text; edit here.
+PROMO_ENABLED = True
+
+
+def promo_bar() -> str:
+    if not PROMO_ENABLED:
+        return ""
+    return (
+        '<div class="promo" role="region" aria-label="Holiday offer"><div class="wrap promo-in">'
+        '<p><span class="sale">\U0001F384 Christmas Special</span> '
+        '15% off our 4-year ceramic coating, from $600.</p>'
+        '<a class="promo-cta" href="/book/#book">Claim the deal →</a>'
+        "</div></div>"
+    )
+
+
 def header(active: str) -> str:
-    # (Promo bar removed. To add a real seasonal offer later, drop a
-    #  <div class="promo"><p>…</p></div> here, the .promo styles still exist.)
     return f"""<a class="skip" href="#main">Skip to content</a>
+{promo_bar()}
 <header class="hd"><div class="wrap hd-in">
   <a class="brand" href="/">{LOGO}<span class="brand-t">Supreme Clean<em>Detailing</em></span></a>
   <input id="nav-t" type="checkbox" class="nav-t" aria-hidden="true">

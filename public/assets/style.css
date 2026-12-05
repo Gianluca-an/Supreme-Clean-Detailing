@@ -138,6 +138,11 @@ strong{font-weight:600;color:var(--foam)}
 .promo p{margin:0}
 .promo strong{color:var(--accent);font-weight:600}
 .promo a{color:var(--foam);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.promo-in{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap}
+.promo .sale{color:var(--star);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.promo .promo-cta{color:var(--abyss);background:linear-gradient(135deg,var(--aqua),var(--accent));
+  padding:5px 13px;border-radius:999px;font-weight:600;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.promo .promo-cta:hover{filter:brightness(1.06);text-decoration:none}
 .hd{position:sticky;top:0;z-index:50;background:rgba(6,24,33,.82);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line)}
 .hd-in{display:flex;align-items:center;gap:var(--s5);height:76px}
